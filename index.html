@@ -349,11 +349,11 @@ h2.page-title{font-size:17px;letter-spacing:2px;margin:6px 0 14px;color:var(--cr
 .hero-chars .c-girl.dance,.hero-chars .c-boy.dance{animation:charDance .34s steps(3)}
 .hero-chars .c-boy.dance{animation-delay:.07s}
 @keyframes charDance{
-  0%{transform:translateX(-50%) translateY(0) rotate(-1.6deg)}
-  50%{transform:translateX(-50%) translateY(-5px) rotate(1.6deg)}
+  0%{transform:translateX(-50%) translateY(0) rotate(-1.1deg)}
+  50%{transform:translateX(-50%) translateY(-3px) rotate(1.1deg)}
   100%{transform:translateX(-50%) translateY(0) rotate(0)}
 }
-@keyframes catDance{0%{transform:translateY(0) rotate(-7deg)}50%{transform:translateY(-8px) rotate(6deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes catDance{0%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-5px) rotate(4deg)}100%{transform:translateY(0) rotate(0)}}
 .beat-note{
   position:absolute;z-index:6;color:var(--gold);font-size:13px;pointer-events:none;
   text-shadow:0 2px 0 rgba(0,0,0,.45);animation:noteUp 1.9s steps(8) forwards;
@@ -1230,7 +1230,7 @@ function beatLoop(){
     let s=0; for(let i=1;i<10;i++) s+=freqData[i];
     const bass=s/9/255;
     bassAvg=bassAvg*0.93+bass*0.07;
-    if(bass>bassAvg*1.42 && bass>0.22 && now-lastBeatT>270){ lastBeatT=now; onBeat(bass); }
+    if(bass>bassAvg*1.55 && bass>0.24 && now-lastBeatT>420){ lastBeatT=now; onBeat(bass); }
     else if(now-lastBeatT>2500){ lastBeatT=now; onBeat(0.55); }   // 检测不到明显鼓点时兜底
   }else if(now-lastBeatT>600){ lastBeatT=now; onBeat(0.55); }   // 拿不到音频频谱时按 ~100BPM 兜底
 }
@@ -1240,11 +1240,11 @@ function onBeat(level){
   const lv=Math.max(0.25,Math.min(1,level||0.55));
   const cat=document.getElementById('theCat');
   if(cat && DB && !DB.indoor){
-    danceX += danceDir*(beatCount%2?6:10);     // 长短步交替，像踩拍子
+    danceX += danceDir*(beatCount%2?4:7);     // 长短步交替，像踩拍子
     if(danceX>86){ danceX=86; danceDir=-1; cat.src='assets/cat_play.png'; setTimeout(()=>{ if(bgmOn) cat.src='assets/cat_walk.png'; },520); }
     if(danceX<10){ danceX=10; danceDir=1;  cat.src='assets/cat_play.png'; setTimeout(()=>{ if(bgmOn) cat.src='assets/cat_walk.png'; },520); }
     cat.style.left=danceX+'%';
-    cat.style.bottom=(beatCount%2?11:4)+'px';
+    cat.style.bottom=(beatCount%2?7:4)+'px';
     cat.style.width=(beatCount%2?57:52)+'px';
     cat.classList.remove('catDance'); void cat.offsetWidth; cat.classList.add('catDance');
     setTimeout(()=>cat.classList.remove('catDance'),310);
@@ -1255,18 +1255,20 @@ function onBeat(level){
     ly.classList.remove('beat'); void ly.offsetWidth; ly.classList.add('beat');
     setTimeout(()=>ly.classList.remove('beat'),330);
   }
-  document.querySelectorAll('.fly').forEach((b,i)=>{
-    b.style.setProperty('--bump', Math.round(9+lv*18)+'px');
+  if(beatCount%2===0) document.querySelectorAll('.fly').forEach((b,i)=>{
+    b.style.setProperty('--bump', Math.round(8+lv*12)+'px');
     setTimeout(()=>{
       b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
       setTimeout(()=>b.classList.remove('bump'),330);
     }, i*45);
   });
-  ['c-girl','c-boy'].forEach(cls=>{
-    const el=document.querySelector('.hero-chars .'+cls); if(!el) return;
-    el.classList.remove('dance'); void el.offsetWidth; el.classList.add('dance');
-    setTimeout(()=>el.classList.remove('dance'),420);
-  });
+  if(beatCount%2===0){
+    ['c-girl','c-boy'].forEach(cls=>{
+      const el=document.querySelector('.hero-chars .'+cls); if(!el) return;
+      el.classList.remove('dance'); void el.offsetWidth; el.classList.add('dance');
+      setTimeout(()=>el.classList.remove('dance'),480);
+    });
+  }
   if(DB && DB.indoor){
     const lamp=document.querySelector('.lamp-glow');
     if(lamp){ lamp.classList.add('beat'); setTimeout(()=>lamp.classList.remove('beat'),200); }
@@ -1275,7 +1277,7 @@ function onBeat(level){
     if(beatCount%24===0){ try{ advanceFrame(); }catch(e){} }
   }else{
     try{ PetalFX.pulse && PetalFX.pulse(); PetalFX.meadow && PetalFX.meadow(); }catch(e){}
-    document.querySelectorAll('.grass').forEach(g=>{
+    if(beatCount%2===0) document.querySelectorAll('.grass').forEach(g=>{
       g.classList.remove('kick'); void g.offsetWidth; g.classList.add('kick');
       setTimeout(()=>g.classList.remove('kick'),330);
     });
