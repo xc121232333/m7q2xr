@@ -1241,8 +1241,8 @@ function onBeat(level){
   const cat=document.getElementById('theCat');
   if(cat && DB && !DB.indoor){
     danceX += danceDir*(beatCount%2?4:7);     // 长短步交替，像踩拍子
-    if(danceX>86){ danceX=86; danceDir=-1; cat.src='assets/cat_play.png'; setTimeout(()=>{ if(bgmOn) cat.src='assets/cat_walk.png'; },520); }
-    if(danceX<10){ danceX=10; danceDir=1;  cat.src='assets/cat_play.png'; setTimeout(()=>{ if(bgmOn) cat.src='assets/cat_walk.png'; },520); }
+    if(danceX>86){ danceX=86; danceDir=-1; cat.src='assets/cat_play.webp'; setTimeout(()=>{ if(bgmOn) cat.src='assets/cat_walk.webp'; },520); }
+    if(danceX<10){ danceX=10; danceDir=1;  cat.src='assets/cat_play.webp'; setTimeout(()=>{ if(bgmOn) cat.src='assets/cat_walk.webp'; },520); }
     cat.style.left=danceX+'%';
     cat.style.bottom=(beatCount%2?7:4)+'px';
     cat.style.width=(beatCount%2?57:52)+'px';
@@ -1360,7 +1360,7 @@ function musicCatOn(reset){
   clearCatTimers();
   if(reset!==false){ danceX=14; danceDir=1; }
   cat.style.opacity=1; cat.style.left=danceX+'%'; cat.style.bottom='4px';
-  cat.style.width='52px'; cat.src='assets/cat_walk.png';
+  cat.style.width='52px'; cat.src='assets/cat_walk.webp';
   if(DB && !DB.indoor) bflyOn();
 }
 function musicCatOff(){
@@ -1443,15 +1443,15 @@ function applyPageBg(){
   const isFire=(VIEW.page==='section'||VIEW.page==='upload')&&VIEW.section==='fire';
   const isGrow=(VIEW.page==='section'||VIEW.page==='upload')&&VIEW.section==='grow';
   if(isHua){
-    app.style.backgroundImage="linear-gradient(rgba(10,8,22,.58),rgba(10,8,22,.86)),url('assets/bg_hua.jpg')";
+    app.style.backgroundImage="linear-gradient(rgba(10,8,22,.58),rgba(10,8,22,.86)),url('assets/bg_hua.webp')";
     app.style.backgroundSize='cover';
     app.style.backgroundPosition='center top';
   }else if(isFire){
-    app.style.backgroundImage="linear-gradient(rgba(16,8,10,.62),rgba(16,8,10,.9)),url('assets/bg_fire.jpg')";
+    app.style.backgroundImage="linear-gradient(rgba(16,8,10,.62),rgba(16,8,10,.9)),url('assets/bg_fire.webp')";
     app.style.backgroundSize='cover';
     app.style.backgroundPosition='center top';
   }else if(isGrow){
-    app.style.backgroundImage="linear-gradient(rgba(6,22,22,.58),rgba(6,22,22,.86)),url('assets/bg_grow.jpg')";
+    app.style.backgroundImage="linear-gradient(rgba(6,22,22,.58),rgba(6,22,22,.86)),url('assets/bg_grow.webp')";
     app.style.backgroundSize='cover';
     app.style.backgroundPosition='center top';
   }else{
@@ -1483,17 +1483,17 @@ function curSceneKey(){
 }
 function sceneNow(){
   const m=curSceneKey();
-  if(m==='rain')   return {v:'assets/anim3_westlake.mp4', p:'assets/bg3_westlake.jpg', petals:RAIN_PETALS, rain:true};
-  if(m==='night')  return {v:'assets/anim3_night.mp4', p:'assets/bg3_night.jpg', petals:SPRING_PETALS, night:true};
-  if(m==='autumn') return {v:'assets/anim3_autumn.mp4', p:'assets/bg3_autumn.jpg',   petals:AUTUMN_PETALS};
-  if(m==='spring') return {v:'assets/anim3_day.mp4', p:'assets/bg3_day.jpg',   petals:SPRING_PETALS};
+  if(m==='rain')   return {v:'assets/anim3_westlake.mp4', p:'assets/bg3_westlake.webp', petals:RAIN_PETALS, rain:true};
+  if(m==='night')  return {v:'assets/anim3_night.mp4', p:'assets/bg3_night.webp', petals:SPRING_PETALS, night:true};
+  if(m==='autumn') return {v:'assets/anim3_autumn.mp4', p:'assets/bg3_autumn.webp',   petals:AUTUMN_PETALS};
+  if(m==='spring') return {v:'assets/anim3_day.mp4', p:'assets/bg3_day.webp',   petals:SPRING_PETALS};
   const h=new Date().getHours();
-  if(h>=6&&h<17)  return {v:'assets/anim3_day.mp4', p:'assets/bg3_day.jpg', petals:SPRING_PETALS};
-  if(h>=17&&h<19) return {v:'assets/anim3_sunset.mp4', p:'assets/bg3_sunset.jpg', petals:SPRING_PETALS};
-  return {v:'assets/anim3_night.mp4', p:'assets/bg3_night.jpg', petals:SPRING_PETALS};
+  if(h>=6&&h<17)  return {v:'assets/anim3_day.mp4', p:'assets/bg3_day.webp', petals:SPRING_PETALS};
+  if(h>=17&&h<19) return {v:'assets/anim3_sunset.mp4', p:'assets/bg3_sunset.webp', petals:SPRING_PETALS};
+  return {v:'assets/anim3_night.mp4', p:'assets/bg3_night.webp', petals:SPRING_PETALS};
 }
 function sceneByTime(){
-  if(DB && DB.indoor) return {v:null, p:'assets/bg4_indoor.jpg', indoor:true, petals:[]};
+  if(DB && DB.indoor) return {v:null, p:'assets/bg4_indoor.webp', indoor:true, petals:[]};
   return sceneNow();
 }
 function bgByTime(){ return sceneByTime().p; }
@@ -2256,7 +2256,7 @@ function appearCat(){
   cat.style.left=x+'%';
   cat.style.bottom=y+'px';
   cat.style.width=w+'px';
-  cat.src='assets/'+pose+'.png';
+  cat.src='assets/'+pose+'.webp';
   cat.style.opacity=1;
 
   // 停留 7~14 秒后消失
@@ -2330,13 +2330,13 @@ function renderHome(){
         <div class="scene-chip" onclick="cycleScene(1)">${(SCENES.find(x=>x.k===curSceneKey())||SCENES[0]).icon} ${(SCENES.find(x=>x.k===curSceneKey())||SCENES[0]).n}</div>
         <div class="hero-chars">
           <div class="c-girl char-box" onclick="talkHer(event)">
-            <img class="c-body" src="assets/char_girl_body.png" alt="她">
-            <img class="c-head" src="assets/char_girl_head.png" alt="">
+            <img class="c-body" src="assets/char_girl_body.webp" alt="她">
+            <img class="c-head" src="assets/char_girl_head.webp" alt="">
           </div>
-          <img class="c-cat" id="theCat" src="assets/cat_sit.png" alt="猫" onclick="petCat(event)" style="opacity:0">
+          <img class="c-cat" id="theCat" src="assets/cat_sit.webp" alt="猫" onclick="petCat(event)" style="opacity:0">
           <div class="c-boy char-box" onclick="talkHim(event)">
-            <img class="c-body" src="assets/char_boy_body.png" alt="他">
-            <img class="c-head" src="assets/char_boy_head.png" alt="">
+            <img class="c-body" src="assets/char_boy_body.webp" alt="他">
+            <img class="c-head" src="assets/char_boy_head.webp" alt="">
           </div>
         </div>
       </div>
@@ -2393,7 +2393,7 @@ function petCat(e){
   if(catTaps>=10){ catTaps=0; catRunAway(); return; }
   const cat=document.getElementById('theCat');
   if(cat){
-    cat.src='assets/'+CAT_POSES[Math.floor(Math.random()*CAT_POSES.length)]+'.png';
+    cat.src='assets/'+CAT_POSES[Math.floor(Math.random()*CAT_POSES.length)]+'.webp';
     cat.animate([{transform:'scale(1)'},{transform:'translateY(-14px) scale(1.15)'},{transform:'scale(1)'}],
                 {duration:440,easing:'steps(4)'});
     // 摸一下它会多待一会儿
@@ -2937,7 +2937,7 @@ function rewardFirefly(ov){
 
 function rewardCat(ov){
   const im=document.createElement('img');
-  im.className='rw-cat'; im.src='assets/cat_play.png';
+  im.className='rw-cat'; im.src='assets/cat_play.webp';
   im.style.width=Math.round(Math.min(window.innerWidth,window.innerHeight)*0.34)+'px';
   ov.appendChild(im);
   im.animate([
@@ -3220,7 +3220,7 @@ function fireExtraCardsHTML(){
     }).join('')}
   </div>
   <div class="pet-card" onclick="this.querySelector('.pet-line').textContent=healthTip();blip(760,.06,'sine',.04,0)">
-    <img src="assets/cat_sit.png" alt="">
+    <img src="assets/cat_sit.webp" alt="">
     <div><div class="pet-name">健康小助手</div><div class="pet-line">${healthTip()}</div></div>
   </div>`;
 }
@@ -3900,12 +3900,12 @@ function renderMe(){
     <h2 class="page-title">👤 我们</h2>
     <div class="couple">
       <div class="prof" onclick="renamePerson('me')">
-        <img src="assets/char_boy.png" alt="">
+        <img src="assets/char_boy.webp" alt="">
         <div class="nm">${DB.me.name||'我'}</div>
         <div class="st">${meP.length} 条 · ${meLike} 喜欢</div>
       </div>
       <div class="prof" onclick="renamePerson('her')">
-        <img src="assets/char_girl.png" alt="">
+        <img src="assets/char_girl.webp" alt="">
         <div class="nm">${DB.her.name||'她'}</div>
         <div class="st">${herP.length} 条 · ${herLike} 喜欢</div>
       </div>
