@@ -1,4 +1,4 @@
-const CACHE='guo-app-v3';
+const CACHE='guo-app-v4';
 const CORE=['./','./index.html','./manifest.webmanifest',
   './assets/fonts/zpix.woff2','./assets/icon_hua.png',
   './assets/icons/icon-192.png','./assets/icons/icon-512.png'];
@@ -6,23 +6,23 @@ self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(
+    caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
+      .then(()=>self.clients.claim())
+  );
 });
 async function cacheFirst(req){
   const hit=await caches.match(req);
   if(hit) return hit;
   const resp=await fetch(req);
-  if(resp.ok){ const c=await caches.open(CACHE); c.put(req,resp.clone()); }
+  if(resp.ok && resp.status===200){ const c=await caches.open(CACHE); c.put(req,resp.clone()); }
   return resp;
 }
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin) return;
-  if(/\.lrc$/i.test(u.pathname)) return;
-  if(/\.(mp3|mp4)$/i.test(u.pathname)){
-    e.respondWith(cacheFirst(e.request).catch(()=>caches.match(e.request)));
-    return;
-  }
+  // 音频/视频/歌词一律交给浏览器，避免把 206 分段响应缓存成完整文件
+  if(/\.(mp3|mp4|lrc)$/i.test(u.pathname)) return;
   if(e.request.mode==='navigate' || /\/index\.html$/.test(u.pathname)){
     e.respondWith((async()=>{
       try{
